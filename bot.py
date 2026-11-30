@@ -1,30 +1,38 @@
-
 import telebot
 
-TOKEN = "توکن_ربات_اینجا"
+TOKEN = 9212754479:AAHyoLiUSU03WOFhidVwMysdHTVeFg_5Q7w
 
 bot = telebot.TeleBot(TOKEN)
 
 @bot.message_handler(commands=['start'])
 def start(message):
-    text = """
-🏡 به املاک فقه‌زاده خوش آمدید
+    keyboard = telebot.types.ReplyKeyboardMarkup(
+        resize_keyboard=True
+    )
 
-خرید و فروش انواع ملک در پیرانشهر
+    keyboard.row("🏠 خرید ملک", "🏡 فروش ملک")
+    keyboard.row("🌳 زمین و باغ", "🏢 آپارتمان")
+    keyboard.row("📞 تماس با املاک")
 
-🏠 خرید و فروش خانه
-🏢 آپارتمان
-🌳 زمین و باغ
-🏬 مغازه و ملک تجاری
-
-برای دریافت مشاوره با ما در ارتباط باشید.
-
-📞 تماس: 09142094261
-"""
-    bot.reply_to(message, text)
+    bot.send_message(
+        message.chat.id,
+        "🏡 به املاک فقه‌زاده خوش آمدید!\n\n"
+        "خرید و فروش انواع ملک در پیرانشهر",
+        reply_markup=keyboard
+    )
 
 @bot.message_handler(func=lambda message: True)
 def menu(message):
-    bot.reply_to(message, "🏡 املاک فقه‌زاده\nبرای مشاوره با ما تماس بگیرید:\n09142094261")
+    if message.text == "📞 تماس با املاک":
+        bot.reply_to(
+            message,
+            "📞 شماره تماس:\n09142094261"
+        )
+    else:
+        bot.reply_to(
+            message,
+            "برای ثبت درخواست ملک، لطفاً با املاک فقه‌زاده تماس بگیرید:\n"
+            "09142094261"
+        )
 
 bot.infinity_polling()
